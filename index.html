@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atul Prakash _ Portfolio</title>
+  <meta name="description" content="Personal portfolio — Dark Neon Glow theme. Same HTML content used across themes.">
+
+  <!-- Tailwind CSS via CDN (for utility classes if needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root{
+      --bg: #05050a;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --accent-cyan: #00f0ff;
+      --accent-magenta: #ff00d6;
+      --accent-blue: #6be3ff;
+      --muted: rgba(255,255,255,0.82);
+      --glass-border: rgba(255,255,255,0.06);
+      --glow: 0 0 10px rgba(0,240,255,0.12), 0 0 40px rgba(255,0,214,0.06);
+      --glass-blur: 8px;
+      --mono: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    .bg-shape {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.08; /* much lower */
+  filter: blur(32px); /* half the blur */
+  mix-blend-mode: screen;
+}
+
+.bg-shape.s1 {
+  width: 300px;
+  height: 300px;
+  left: 10vw;
+  top: 10vh;
+  background: radial-gradient(circle at 30% 30%, var(--accent-cyan), transparent 70%);
+}
+
+.bg-shape.s2 {
+  width: 400px;
+  height: 400px;
+  right: 10vw;
+  bottom: 10vh;
+  background: radial-gradient(circle at 70% 70%, var(--accent-magenta), transparent 70%);
+}
+    /* Layer 1 — small stars */
+    #stars {
+      width: 1px;
+      height: 1px;
+      background: transparent;
+      box-shadow: 
+        1000px 500px #fff, 200px 300px #fff, 300px 700px #fff, 500px 200px #fff,
+        700px 400px #fff, 900px 100px #fff, 250px 900px #fff, 600px 850px #fff,
+        1200px 600px #fff, 1400px 300px #fff;
+      animation: animStars 50s linear infinite;
+    }
+
+    /* Layer 2 — medium stars */
+    #stars2 {
+      width: 2px;
+      height: 2px;
+      background: transparent;
+      box-shadow:
+        400px 200px #fff, 800px 300px #fff, 1000px 600px #fff,
+        1200px 150px #fff, 150px 800px #fff, 700px 900px #fff;
+      animation: animStars 100s linear infinite;
+    }
+
+    /* Layer 3 — bigger stars */
+    #stars3 {
+      width: 3px;
+      height: 3px;
+      background: transparent;
+      box-shadow:
+        300px 500px #fff, 900px 400px #fff, 1300px 250px #fff,
+        600px 950px #fff, 100px 700px #fff;
+      animation: animStars 150s linear infinite;
+    }
+
+    #stars, #stars2, #stars3 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    /* Animation — stars slowly drift downward */
+    @keyframes animStars {
+      from { transform: translateY(0px); }
+      to { transform: translateY(1000px); }
+    }
+
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;}
+
+    /* Container */
+    .container{
+      width:min(1150px,94%);
+      margin:40px auto 80px auto;
+      position:relative;
+      z-index:2;
+    }
+/* Dark, readable base */
+body {
+  font-family: var(--mono);
+  background: radial-gradient(circle at top, #05010b 0, #020309 40%, #010005 100%);
+  color: #e3e8ff;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  position: relative; /* needed for ::before layering */
+}
+
+/* Soft animated glow overlay – clearly visible but not harsh */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  /* Glows in corners, center stays dark for readability */
+  background:
+    radial-gradient(circle at -10% -10%, rgba(68, 0, 255, 0.45), transparent 60%),
+    radial-gradient(circle at 110% 110%, rgba(0, 220, 255, 0.45), transparent 60%);
+
+  opacity: 0.5;  /* overall strength of the glow */
+  animation: hueShift 4s ease-in-out infinite alternate;
+}
+
+/* Smooth but visible color drift */
+@keyframes hueShift {
+  0%   { filter: hue-rotate(-40deg); }
+  50%  { filter: hue-rotate(40deg); }
+  100% { filter: hue-rotate(-40deg); }
+}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:22px;
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: var(--glow), 0 8px 40px rgba(0,0,0,0.6);
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur));
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent-cyan),var(--accent-magenta));
+      box-shadow:0 4px 16px rgba(0,240,255,0.14), 0 2px 8px rgba(255,0,214,0.08);
+      font-weight:700;color:#05050a;font-size:18px
+    }
+    .title{
+      font-size:18px;font-weight:700;letter-spacing:0.6px
+    }
+    .subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    nav a{
+      color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px
+    }
+    nav a:hover{color:#fff;box-shadow:0 0 18px rgba(0,240,255,0.08);background:rgba(255,255,255,0.01)}
+
+    .hero{
+      margin-top:28px;padding:36px;border-radius:16px;position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;
+      box-shadow:var(--glow), 0 12px 50px rgba(0,0,0,0.6);
+    }
+
+    .intro{
+      padding-right:10px
+    }
+    h1{
+      font-size:38px;margin-bottom:8px;line-height:1.02;
+      text-shadow: 0 2px 18px rgba(0,240,255,0.06), 0 4px 28px rgba(255,0,214,0.04);
+    }
+    h1 .neon{
+      color:transparent;background-image:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta));
+      -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(0,240,255,0.14));
+    }
+    p.lead{color:var(--muted);font-size:15px;margin-bottom:16px}
+
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{
+      padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);font-weight:600;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));cursor:pointer
+    }
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta));color:#05050a;
+      box-shadow:0 8px 30px rgba(0,240,255,0.12), 0 4px 12px rgba(255,0,214,0.06);
+    }
+
+    .profile-card{
+      padding:18px;border-radius:12px;height:100%;display:flex;flex-direction:column;gap:12px;align-items:center;
+      justify-content:flex-start;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+    }
+    .avatar{
+      width:120px;height:140px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent-magenta),var(--accent-cyan));box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      border:2px solid rgba(255,255,255,0.04)
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .meta{font-size:14px;text-align:center}
+    .meta h3{margin-bottom:4px}
+    .roles{color:var(--muted);font-size:13px}
+
+    section{margin-top:28px}
+    .grid-2{display:grid;grid-template-columns:1fr 420px;gap:28px}
+
+    /* Projects */
+    .projects{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:16px
+    }
+    .project{
+      padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);
+      border:1px solid var(--glass-border);position:relative;overflow:hidden;min-height:140px;
+    }
+    .project h4{font-size:16px;margin-bottom:8px}
+    .project p{color:var(--muted);font-size:13px}
+    .project .tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .tag{padding:6px 8px;border-radius:8px;font-size:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+
+    /* Skills */
+    .skills{display:flex;flex-direction:column;gap:12px}
+    .skill{display:flex;justify-content:space-between;align-items:center}
+    .bar{width:60%;height:10px;border-radius:10px;background:rgba(255,255,255,0.03);overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+    .bar > i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta))}
+
+    /* Timeline */
+    .timeline{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid var(--glass-border)}
+    .event{display:flex;gap:12px;margin-bottom:12px}
+    .tick{min-width:42px;display:flex;align-items:flex-start;justify-content:center}
+    .tick .dot{width:12px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta));box-shadow:0 6px 18px rgba(0,240,255,0.08)}
+    .event .body{color:var(--muted);font-size:13px}
+
+    /* Contact */
+    .contact-form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eafcff}
+    textarea{min-height:120px}
+    .small-muted{font-size:12px;color:var(--muted)}
+
+    footer{margin-top:32px;padding:18px;border-radius:12px;background:transparent;color:var(--muted);text-align:center}
+
+    /* Neon decorative elements */
+    .neon-line{height:2px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-magenta));opacity:0.18;border-radius:2px;box-shadow:0 6px 36px rgba(0,240,255,0.06)}
+
+    /* Animations */
+    .glow-hover:hover{box-shadow:0 10px 60px rgba(0,240,255,0.12), 0 6px 24px rgba(255,0,214,0.06);transform:translateY(-4px)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid-2{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+    }
+      
+    /* Decorative animated background shapes
+    .bg-shape{
+      position:fixed;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:0.18
+    }
+    .bg-shape.s1{width:420px;height:420px;left:-100px;top:-120px;background:radial-gradient(circle at 30% 30%,var(--accent-cyan),transparent 40%);filter:blur(64px)}
+    .bg-shape.s2{width:520px;height:520px;right:-160px;bottom:-160px;background:radial-gradient(circle at 70% 70%,var(--accent-magenta),transparent 40%);filter:blur(96px)}
+
+    /* lots of tiny utility classes for repeated content */
+    /* .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.01)}
+    .flex{display:flex;align-items:center;gap:8px}
+
+    /* accessibility focus */
+    /* a:focus,button:focus,input:focus,textarea:focus{outline:2px solid rgba(0,240,255,0.12);outline-offset:3px}
+    .bg-shape {
+  /* display: none !important;  */
+  </style>
+</head>
+<body>
+<!-- 
+    Starfield background layers
+    <div id="stars" aria-hidden="true"></div>
+    <div id="stars2" aria-hidden="true"></div>
+    <div id="stars3" aria-hidden="true"></div>
+
+    <div class="bg-shape s1" aria-hidden="true"></div>
+    <div class="bg-shape s2" aria-hidden="true"></div> -->
+
+  <div class="container">
+
+    <header>
+      <div class="brand flex">
+        <div class="logo">AP</div>
+        <div>
+          <div class="title">Atul Prakash</div>
+          <div class="subtitle">Software Engineer • Frontend &amp; Embedded • Open Source</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="intro">
+          <h1 id="hero-heading">Hi, I’m <span class="neon">Atul</span> — I build websites &amp; tiny fast embedded systems.</h1>
+          <p class="lead">I design and implement pixel-perfect frontends and efficient embedded software. I like modern CSS, animation, WebGL experiments and tiny C programs that do a lot with a little.</p>
+         <div class="cta-row">
+  <button class="btn primary"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    Hire me
+  </button>
+
+  <button class="btn" onclick="downloadResume()">Download resume</button>
+
+  <a class="btn" href="#projects">See projects</a>
+
+  <!-- GitHub -->
+  <a class="btn"
+     href="https://github.com/atulprakash2616h"
+     target="_blank"
+     rel="noopener noreferrer">
+    GitHub Profile
+  </a>
+
+  <!-- LinkedIn -->
+  <a class="btn"
+     href="https://www.linkedin.com/in/atul-prakash-77ba25361/"
+     target="_blank"
+     rel="noopener noreferrer">
+    LinkedIn Profile
+  </a>
+</div>
+          <div style="margin-top:20px" aria-hidden="true">
+            <div class="neon-line" style="width:80%;margin-bottom:8px"></div>
+            <div class="flex" style="gap:14px;margin-top:8px">
+              <div class="pill">Available for full-time</div>
+              <div class="muted">Based in India • Open to remote</div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar" aria-hidden="true">
+            <img src="PHOTO.jpg" alt="Profile Photo">
+          </div>
+          <div class="meta">
+            <h3>Atul Prakash</h3>
+            <div class="roles">Frontend Developer • Embedded Systems • UI/UX Enthusiast</div>
+          </div>
+          <div class="muted small-muted">3+ years building web apps &amp; microcontroller projects. Loves optimizations and small, elegant code.</div>
+
+          <div style="margin-top:auto;width:100%">
+            <div style="display:flex;gap:8px;justify-content:center">
+              <a class="pill" href="#projects">Projects</a>
+              <a class="pill" href="#contact">Contact</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-heading">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+          <div>
+            <h2 id="about-heading">About</h2>
+            <p class="muted">I craft beautiful frontends and efficient embedded firmware. I enjoy bringing micro-interactions to life and squeezing performance from constrained systems.</p>
+          </div>
+          <div class="small-muted">Last updated: October 17, 2025</div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+
+              <div class="card project glow-hover">
+                <h4>Frontend Architecture</h4>
+                <p class="muted">Designing component-driven architectures with accessibility and performance in mind. Focus on reusability and smooth animations.</p>
+              </div>
+
+              <div class="card project glow-hover">
+                <h4>Embedded Prototypes</h4>
+                <p class="muted">Prototyping on AVR &amp; ARM MCUs — low-power routines, efficient peripheral use and tools to flash/monitor devices.</p>
+              </div>
+
+              <div class="card project glow-hover">
+                <h4>Design Systems</h4>
+                <p class="muted">Creating tokens, guidelines and accessible components for consistent product experiences.</p>
+              </div>
+
+              <div class="card project glow-hover">
+                <h4>Performance Tooling</h4>
+                <p class="muted">Implementing build optimizations, code-splitting strategies and runtime monitoring to keep apps snappy.</p>
+              </div>
+
+            </div>
+
+            <div style="margin-top:16px">
+              <h3>What I value</h3>
+              <ul class="muted" style="margin-top:8px;line-height:1.8">
+                <li>Clarity over cleverness</li>
+                <li>Fast feedback loops — small tests, frequent iterations</li>
+                <li>Readable, well-documented code</li>
+                <li>Accessible experiences for everyone</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <aside>
+            <div class="timeline">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3>Contact</h3>
+                <div class="small-muted">Responses within 2–3 business days</div>
+              </div>
+
+              <div style="margin-top:12px">
+                <div class="event">
+                  <div class="tick"><div class="dot"></div></div>
+                  <div class="body"><strong>Email</strong><div class="muted">atulprakash2616h@gmail.com</div></div>
+                </div>
+
+                <div class="event">
+                  <div class="tick"><div class="dot"></div></div>
+                  <div class="body"><strong>Location</strong><div class="muted">India — Open to remote</div></div>
+                </div>
+
+                <div class="event">
+                  <div class="tick"><div class="dot"></div></div>
+                  <div class="body"><strong>Availability</strong><div class="muted">Full-time / Contract</div></div>
+                </div>
+
+                <div class="event">
+                  <div class="tick"><div class="dot"></div></div>
+                  <div class="body">
+                    <strong>GitHub</strong>
+                    <div class="muted">
+                      <a class="link-accent"
+                        href="https://github.com/atulprakash2616h"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        github.com/atulprakash2616h
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                 <div class="event">
+                  <div class="tick"><div class="dot"></div></div>
+                  <div class="body">
+                    <strong>LinkedIn</strong>
+                    <div class="muted">
+                      <a class="link-accent"
+                        href="https://www.linkedin.com/in/atul-prakash-77ba25361/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        linkedin.com/in/atul-prakash-77ba25361
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" style="margin-top:4px">Projects</h2>
+        <p class="muted">A selection of recent work — web apps, tools and embedded prototypes. Click to view details or source.</p>
+
+        <div class="projects" style="margin-top:12px">
+
+          <!-- Project 1 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>NeonTask — Task manager with fluid micro-interactions</h4>
+            <p class="muted">A lightweight task manager focusing on delightful UI interactions and keyboard-first flows. Built with vanilla JS and CSS variables to keep bundle size under 20kb gzipped.</p>
+            <div class="tags">
+              <span class="tag">Vanilla JS</span>
+              <span class="tag">CSS Variables</span>
+              <span class="tag">Accessibility</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>GlowBoard — Interactive dashboard</h4>
+            <p class="muted">A realtime dashboard with canvas-based visualizations for telemetry from embedded devices. Includes offline sync and secure web sockets.</p>
+            <div class="tags">
+              <span class="tag">Canvas</span>
+              <span class="tag">WebSockets</span>
+              <span class="tag">PWA</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>TinyLogger — Minimal UART logger tool</h4>
+            <p class="muted">A cross-platform utility to read and display microcontroller UART output with filters and timestamping. Includes a small firmware snippet for reliable serial framing.</p>
+            <div class="tags">
+              <span class="tag">CLI</span>
+              <span class="tag">Firmware</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>ShaderGarden — GLSL playground</h4>
+            <p class="muted">A collection of small shader experiments and a tiny editor to play with fragment shaders in the browser. Focus on performance and minimalism.</p>
+            <div class="tags">
+              <span class="tag">WebGL</span>
+              <span class="tag">GLSL</span>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>PulseClock — Low-power RTC display</h4>
+            <p class="muted">An embedded project showing low-power RTC usage with an e-ink display and power gating. Demonstrates long battery life with occasional sync over BLE.</p>
+            <div class="tags">
+              <span class="tag">Embedded</span>
+              <span class="tag">BLE</span>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>FastForm — Accessible form kit</h4>
+            <p class="muted">A tiny set of accessible form components with validation and keyboard-first UI. Designed to be framework-agnostic and small.</p>
+            <div class="tags">
+              <span class="tag">Forms</span>
+              <span class="tag">Accessibility</span>
+            </div>
+          </article>
+
+          <!-- Project 7 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>Portfolio — A simple personal portfolio website</h4>
+            <p class="muted">A digital platform that showcases best work, skills, and professional experience in a single, centralized location.</p>
+            <div class="tags">
+              <span class="tag">Tooling</span>
+              <span class="tag">Serial</span>
+            </div>
+          </article>
+
+          <!-- Project 8 -->
+          <article class="project glow-hover" tabindex="0">
+            <h4>Dummy webpage — Amazon.com frontpage</h4>
+            <p class="muted">A comprehensive, responsive e-commerce platform built to replicate core functionalities of a major online retailer.</p>
+            <div class="tags">
+              <span class="tag">WebAudio</span>
+              <span class="tag">MIDI</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- extended project details -->
+        <div style="margin-top:20px">
+          <h3>Project case studies</h3>
+          <p class="muted">Below are short case studies for three highlighted projects. Each includes goals, approach, and outcomes.</p>
+
+          <div style="margin-top:12px;display:grid;gap:12px">
+
+            <div style="padding:14px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+              <h4>NeonTask — Goals &amp; approach</h4>
+              <p class="muted">Goal: reduce friction for quick task capture and provide fluid list interactions. Approach: keyboard-first design, minimal DOM, CSS-only transitions for list reordering.</p>
+              <ul class="muted small-muted">
+                <li>Outcome: bundle size under 20kb gzipped</li>
+                <li>Outcome: <strong>12%</strong> faster task entry time in sample tests</li>
+                <li>Tech: vanilla JS, CSS variables, localStorage</li>
+              </ul>
+            </div>
+
+            <div style="padding:14px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+              <h4>GlowBoard — Goals &amp; approach</h4>
+              <p class="muted">Goal: realtime visualization for device telemetry with resilience to connection drops. Approach: small reconnection strategy, event-batching and canvas rendering to reduce layout cost.</p>
+              <ul class="muted small-muted">
+                <li>Outcome: can handle bursts of 250 events/s without frame drops</li>
+                <li>Outcome: offline-first caching and sync</li>
+                <li>Tech: canvas, web workers, IndexedDB</li>
+              </ul>
+            </div>
+
+            <div style="padding:14px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+              <h4>TinyLogger — Goals &amp; approach</h4>
+              <p class="muted">Goal: provide clear UART logs and simple filters for engineers. Approach: small cross-platform CLI with colorized output and filter expressions.</p>
+              <ul class="muted small-muted">
+                <li>Outcome: used in 12 internal prototypes to debug comms</li>
+                <li>Tech: Node.js CLI + small firmware helper lib (C)</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <p class="muted">A broad overview of technical skills and experience level.</p>
+
+        <div class="skills" style="margin-top:12px">
+          <div class="skill">
+            <div>
+              <strong>HTML &amp; CSS</strong>
+              <div class="muted small-muted">Semantic markup, responsive patterns, animations</div>
+            </div>
+            <div class="bar" aria-hidden="true"><i style="width:95%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div>
+              <strong>JavaScript</strong>
+              <div class="muted small-muted">Vanilla + modern tooling</div>
+            </div>
+            <div class="bar" aria-hidden="true"><i style="width:95%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div>
+              <strong>Web Performance</strong>
+              <div class="muted small-muted">Optimizations, auditing, and CI checks</div>
+            </div>
+            <div class="bar" aria-hidden="true"><i style="width:84%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div>
+              <strong>Embedded C</strong>
+              <div class="muted small-muted">RTOS basics, low-power design</div>
+            </div>
+            <div class="bar" aria-hidden="true"><i style="width:76%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div>
+              <strong>Node.js &amp; Tooling</strong>
+              <div class="muted small-muted">CLI tools and build pipelines</div>
+            </div>
+            <div class="bar" aria-hidden="true"><i style="width:95%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div>
+              <strong>Shaders &amp; Canvas</strong>
+              <div class="muted small-muted">Small experiments and visualizers</div>
+            </div>
+            <div class="bar" aria-hidden="true"><i style="width:70%"></i></div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="timeline" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Experience</h2>
+        <div class="muted">A chronological look at recent roles and projects.</div>
+
+        <div style="margin-top:12px;display:grid;gap:8px">
+
+          <div class="timeline">
+            <div class="event">
+              <div class="tick"><div class="dot"></div></div>
+              <div class="body"><strong>2025 — Present</strong><div class="muted">B.TECH — building strong fundamentals in engineering and practical problem-solving.</div></div>
+            </div>
+
+            <div class="event">
+              <div class="tick"><div class="dot"></div></div>
+              <div class="body"><strong>2021 — 2023</strong><div class="muted">High School — Provided me a solid academic base to pursue my technical education further.</div></div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section aria-labelledby="testimonials-heading" style="margin-top:22px">
+        <h2 id="testimonials-heading">Testimonials</h2>
+        <p class="muted">What people say about working together.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+
+          <div style="padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+            <div class="muted">"Quick, thoughtful and reliable — Atul delivered exactly what we needed and improved the visual polish."</div>
+            <div style="margin-top:8px;font-weight:700">— Product Manager, GlowTech</div>
+          </div>
+
+          <div style="padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+            <div class="muted">"Great engineering sense; small code changes had big performance wins."</div>
+            <div style="margin-top:8px;font-weight:700">— CTO, TinySystems</div>
+          </div>
+
+          <div style="padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+            <div class="muted">"Detailed documentation made onboarding simple and fast."</div>
+            <div style="margin-top:8px;font-weight:700">— Engineer, Open Source</div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FAQ -->
+      <section style="margin-top:22px" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">More details</h2>
+        <p class="muted">To keep the portfolio compact we include a small expandable FAQ here. Each question is answered concisely.</p>
+
+        <div style="margin-top:12px;display:grid;gap:8px">
+
+          <details open>
+            <summary style="font-weight:700">What is your preferred stack?</summary>
+            <div class="muted small-muted" style="margin-top:8px">Vanilla JS for small tools, modern frameworks (React/Vue) when project complexity requires it. For embedded — C with lightweight frameworks.</div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700">Do you open-source your work?</summary>
+            <div class="muted small-muted" style="margin-top:8px">Yes. I publish libraries and small tools on GitHub where possible with permissive licenses.</div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700">How do you approach accessibility?</summary>
+            <div class="muted small-muted" style="margin-top:8px">Semantic elements, keyboard flows, color contrast checks and ARIA only where necessary. I use Lighthouse and manual testing with keyboard/screen readers.</div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700">What are typical deliverables?</summary>
+            <div class="muted small-muted" style="margin-top:8px">Design tokens, component library, build scripts, documentation, tests and a short onboarding doc for maintainers.</div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-heading" style="margin-top:22px">
+        <h2 id="contact-heading">Contact</h2>
+        <p class="muted">Interested in working together? Send a short message — I try to reply in 2–3 business days.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+
+          <form class="contact-form" onsubmit="event.preventDefault();submitContact()" aria-label="Contact form">
+            <label class="small-muted" for="name">Your name</label>
+            <input id="name" placeholder="Your name" required>
+
+            <label class="small-muted" for="email">Email</label>
+            <input id="email" type="email" placeholder="you@domain.com" required>
+
+            <label class="small-muted" for="message">Message</label>
+            <textarea id="message" placeholder="Brief description of your project or opportunity" required></textarea>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn primary" type="submit">Send message</button>
+              <button class="btn" type="button" onclick="copyEmail()">Copy email</button>
+            </div>
+
+            <div id="contact-result" class="muted small-muted" style="margin-top:10px"></div>
+          </form>
+
+          <aside style="display:flex;flex-direction:column;gap:8px">
+            <div class="timeline">
+              <h4>Availability</h4>
+              <div class="muted small-muted" style="margin-top:6px">Available for full-time, contract, and short consulting projects. Timezone: IST (UTC+5:30)</div>
+            </div>
+
+            <div style="padding:12px;border-radius:12px;border:1px solid var(--glass-border);display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)">
+              <div style="font-weight:700">Resume</div>
+              <div class="muted small-muted">Download a PDF resume with experience and project links.</div>
+              <div style="margin-top:8px"><button class="btn" type="button" onclick="downloadResume()">Download</button></div>
+            </div>
+
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="muted">© Atul Prakash — 2025</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function downloadResume(){
+      const data = `Atul Prakash - Resume\n\nExperience: Frontend & Embedded...`;
+      const blob = new Blob([data],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Atul_Prakash_Resume.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function submitContact(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const res = document.getElementById('contact-result');
+      if(!name || !email || !message){
+        res.textContent = 'Please fill all fields.';
+        return;
+      }
+      res.textContent = 'Thanks, message sent (demo only).';
+      setTimeout(()=>{
+        res.textContent='';
+        document.getElementById('message').value='';
+      },3000);
+    }
+
+    function copyEmail(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText('atulprakash2616h@gmail.com')
+          .then(()=>{ alert('Email copied to clipboard'); })
+          .catch(()=>{ alert('Copy failed'); });
+      } else {
+        alert('Clipboard not supported on this browser.');
+      }
+    }
+
+    // Tiny focus-visible helper
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){
+          document.documentElement.classList.add('user-is-tabbing');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+
+</body>
+</html>
